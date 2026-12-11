@@ -27,7 +27,7 @@ KOReader), KOReader v2026.07.2:
 
 ## Install
 
-Grab `mmdr-armv7hf-svg` from [Releases](../../releases) (or build it, below).
+Grab `mmdr-armv7hf-svg` from [Releases](https://github.com/naqerl/koreader-mmdr/releases) (or build it, below).
 
 ```sh
 # 1. renderer
