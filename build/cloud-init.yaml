@@ -1,0 +1,24 @@
+#cloud-config
+# Throwaway build VM with a hard self-destruct, as used to produce the released
+# armv7 binary. Attach it as user_data when creating the server, e.g. with the
+# Hetzner API; pick any 2 vCPU / 4 GB type (cx23 worked; cpx21 was unavailable
+# for new orders at the time). The build fits in ~7 minutes of CPU.
+#
+# Note: the self-destruct only *powers off* the server -- it keeps billing.
+# Delete the server after you have copied the binaries out.
+package_update: true
+packages:
+  - build-essential
+  - pkg-config
+  - curl
+  - ca-certificates
+  - git
+  - file
+  - gcc-arm-linux-gnueabihf
+  - libc6-dev-armhf-cross
+runcmd:
+  # 90 minutes, then power off regardless of what is still running
+  - [ sh, -c, "systemd-run --on-active=5400 --unit=autodestruct /sbin/shutdown -h now" ]
+  - [ sh, -c, "curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable > /var/log/rustup.log 2>&1" ]
+  - [ sh, -c, "/root/.cargo/bin/rustup target add armv7-unknown-linux-gnueabihf >> /var/log/rustup.log 2>&1" ]
+  - [ sh, -c, "touch /root/setup-done" ]

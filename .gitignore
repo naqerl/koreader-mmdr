@@ -1,0 +1,4 @@
+out/
+*.raw
+*.svg.tmp
+__pycache__/
